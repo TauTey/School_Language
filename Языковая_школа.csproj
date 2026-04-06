@@ -202,6 +202,8 @@
       <DependentUpon>KozinModel.edmx</DependentUpon>
       <LastGenOutput>KozinModel.cs</LastGenOutput>
     </Content>
+    <Resource Include="res\круто.png" />
+    <Resource Include="Клиенты\school_logo.png" />
     <Resource Include="Клиенты\1.jpg" />
     <Resource Include="Клиенты\10.jpg" />
     <Resource Include="Клиенты\11.jpg" />

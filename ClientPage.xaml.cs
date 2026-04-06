@@ -206,5 +206,13 @@ namespace Языковая_школа
             }
             NavigationService.Navigate(new AddEditPage(selectedClient));
         }
+
+        private void Page_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            if (Visibility == Visibility.Visible)
+            {
+                DisplayPage();
+            }
+        }
     }
 }
