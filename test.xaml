@@ -1,0 +1,45 @@
+﻿<Page x:Class="Языковая_школа.test"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Языковая_школа"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="850"
+      Title="test">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="150"></ColumnDefinition>
+            <ColumnDefinition Width="*"></ColumnDefinition>
+            <ColumnDefinition Width="*"></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Image Width="100" Grid.Column="0" Grid.RowSpan="5" Stretch="UniformToFill" HorizontalAlignment="Center">
+            <Image.Source>
+                <Binding Path="ImagePath">
+                    <Binding.TargetNullValue>
+                        <ImageSource>
+                            /res/school_logo.png
+                        </ImageSource>
+                    </Binding.TargetNullValue>
+                </Binding>
+            </Image.Source>
+        </Image>
+        <StackPanel Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Orientation="Horizontal">
+            <TextBlock Text="{Binding FullName}" FontSize="20"></TextBlock>
+        </StackPanel>
+        <TextBlock Text="{Binding Genderous}" FontSize="15" Grid.Row="1" Grid.Column="1"></TextBlock>
+        <TextBlock Text="{Binding Phone, StringFormat=Номер: {0}}" FontSize="15" Grid.Row="1" Grid.Column="2"></TextBlock>
+        <TextBlock Text="{Binding Email, StringFormat=Почта: {0}}" FontSize="15" Grid.Row="2" Grid.Column="1"></TextBlock>
+        <TextBlock Text="{Binding BirthDateString, StringFormat=Дата рождения: {0}}" FontSize="15" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2"></TextBlock>
+        <TextBlock Text="{Binding RegisterDateString, StringFormat=Дата регистрации: {0}}" FontSize="15" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2"></TextBlock>
+        <TextBlock Text="{Binding StartTimeString, StringFormat=Дата посл.посещения: {0}}" FontSize="15" Grid.Row="2" Grid.Column="2"></TextBlock>
+    </Grid>
+</Page>
