@@ -21,7 +21,8 @@ namespace Языковая_школа
         public AddEditPage()
         {
             InitializeComponent();
-            
+            TBlockID.Visibility = Visibility.Collapsed;
+            TBoxID.Visibility = Visibility.Collapsed;
         }
 
         public AddEditPage(Client selectedClient)
@@ -29,6 +30,9 @@ namespace Языковая_школа
             InitializeComponent();
             _currentClient = selectedClient;
             _isEditMode = true;
+            TBlockID.Visibility = Visibility.Visible;
+            TBoxID.Visibility = Visibility.Visible;
+            TBoxID.IsReadOnly = true;
             LoadClientData();
         }
 
@@ -75,18 +79,18 @@ namespace Языковая_школа
                     else
                     {
                         // Файл не найден - показываем заглушку
-                        ClientImage.Source = new BitmapImage(new Uri("/Resources/school_logo.png", UriKind.Relative));
+                        ClientImage.Source = new BitmapImage(new Uri("/res/school_logo.png", UriKind.Relative));
                     }
                 }
                 catch (Exception ex)
                 {
-                    ClientImage.Source = new BitmapImage(new Uri("/Resources/school_logo.png", UriKind.Relative));
+                    ClientImage.Source = new BitmapImage(new Uri("/res/school_logo.png", UriKind.Relative));
                 }
             }
             else
             {
                 // Нет фото - показываем заглушку
-                ClientImage.Source = new BitmapImage(new Uri("/Resources/school_logo.png", UriKind.Relative));
+                ClientImage.Source = new BitmapImage(new Uri("/res/school_logo.png", UriKind.Relative));
             }
         }
 
@@ -156,14 +160,13 @@ namespace Языковая_школа
                 }
             }
 
-            // Проверка телефона (цифры, +, -, (), пробел)
-            // Проверка телефона: только допустимые символы и ровно 11 цифр
+            // Проверка телефона (цифры, +, -, (), пробел) и ровно 11 цифр
             string cleanPhone = TBoxPhone.Text.Replace("+", "").Replace("-", "").Replace("(", "").Replace(")", "").Replace(" ", "");
             Regex phoneRegex = new Regex(@"^[\d\+\-\s\(\)]+$");
 
-            if (string.IsNullOrWhiteSpace(TBoxPhone.Text) || !phoneRegex.IsMatch(TBoxPhone.Text) || cleanPhone.Length != 11)
+            if (string.IsNullOrWhiteSpace(TBoxPhone.Text) || !phoneRegex.IsMatch(TBoxPhone.Text) || cleanPhone.Length != 10)
             {
-                MessageBox.Show("Телефон должен содержать ровно 11 цифр (допустимые символы: +, -, (), пробел)");
+                MessageBox.Show("Телефон должен содержать ровно 10 цифр (допустимые символы: +, -, (), пробел)");
                 return false;
             }
 
